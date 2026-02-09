@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Yeraldine 💖</title>
+
+<style>
+body {
+    height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 400px;
+}
+
+h1 {
+    color: #ff4d6d;
+}
+
+p {
+    font-size: 18px;
+}
+
+img {
+    width: 100%;
+    border-radius: 15px;
+    margin: 15px 0;
+}
+
+.buttons {
+    position: relative;
+    height: 150px;
+}
+
+button {
+    position: absolute;
+    padding: 12px 22px;
+    border-radius: 30px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#yes {
+    background: #ff4d6d;
+    color: white;
+    left: 50px;
+    top: 70px;
+}
+
+#no {
+    background: #ccc;
+    left: 200px;
+    top: 70px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Yeraldine Tarco 💖</h1>
+    <p>¿Aceptas ser mi San Valentín?<br>Prometo risas, abrazos y comida rica 😏🍕</p>
+
+    <img src="https://media.giphy.com/media/l4FGpP4lxGGgK5CBW/giphy.gif" alt="romantic gif">
+
+    <div class="buttons">
+        <button id="yes">SÍ 💕</button>
+        <button id="no">NO 🙄</button>
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+
+let scale = 1;
+const frases = [
+  "¿Segura que no? 😏",
+  "Inténtalo otra vez 🙃",
+  "Ese botón no sirve 😂",
+  "El universo dice SÍ 💫",
+  "Ya acepta 💖"
+];
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * 200;
+    const y = Math.random() * 100;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    scale += 0.2;
+    yesBtn.style.transform = `scale(${scale})`;
+
+    const randomPhrase = frases[Math.floor(Math.random() * frases.length)];
+    document.querySelector("p").innerText = randomPhrase;
+});
+
+yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+        <div style="text-align:center;">
+            <h1>💘 SABÍA QUE DIRÍAS QUE SÍ 💘</h1>
+            <p>Te amo, Yeraldine ❤️</p>
+            <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" style="width:300px;border-radius:20px;">
+        </div>
+    `;
+});
+</script>
+
+</body>
+</html>
